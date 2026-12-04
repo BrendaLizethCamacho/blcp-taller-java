@@ -4,5 +4,4 @@ public class MontoInvalidoException extends DatoInvalidoException {
     public MontoInvalidoException(String message) {
         super(message);
     }
-
 }

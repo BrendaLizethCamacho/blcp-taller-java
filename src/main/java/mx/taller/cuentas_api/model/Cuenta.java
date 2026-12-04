@@ -2,7 +2,6 @@ package mx.taller.cuentas_api.model;
 
 import java.math.BigDecimal;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
-import mx.taller.cuentas_api.exception.ReglaNegocioException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 
@@ -16,11 +15,8 @@ public class Cuenta {
     private BigDecimal saldoInicial;
 
     public Cuenta(String numero, String nombre, BigDecimal monto) {
-        if (nombre == null) {
-            throw new DatoInvalidoException("El titular no puede ser nulo");
-        }
-        if (nombre.equals("  ")) {
-            throw new ReglaNegocioException("El titular no puede estar vacio");
+        if (nombre == null || nombre.equals("  ")) {
+            throw new DatoInvalidoException("El titular es obligatorio");
         }
         if (monto.compareTo(BigDecimal.ZERO) < 0) {
             throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
@@ -38,6 +34,9 @@ public class Cuenta {
     }
 
     public void abonar(BigDecimal monto) {
+        if (monto.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new MontoInvalidoException("El monto a abonar debe ser mayor a cero");
+        }
         saldoInicial = saldoInicial.add(monto);
     }
 }
