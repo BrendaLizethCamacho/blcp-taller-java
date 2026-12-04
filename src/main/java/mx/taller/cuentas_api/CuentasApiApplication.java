@@ -9,5 +9,4 @@ public class CuentasApiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(CuentasApiApplication.class, args);
 	}
-
 }
