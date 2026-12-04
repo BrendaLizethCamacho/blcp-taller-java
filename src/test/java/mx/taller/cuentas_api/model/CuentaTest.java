@@ -11,6 +11,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import mx.taller.cuentas_api.exception.DatoInvalidoException;
+import mx.taller.cuentas_api.exception.ReglaNegocioException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 
 
@@ -31,6 +33,13 @@ public class CuentaTest {
             () -> assertEquals(0, cuenta.getSaldoInicial().compareTo(new BigDecimal("100.00"))),
             () -> assertNull(cuenta.getId())
         );
+    }
+
+    @Test 
+    @DisplayName("Ciclo 2: Titular vacío o nulo")
+    public void titularVacioONulo() {
+        assertThrows(ReglaNegocioException.class, () -> new Cuenta("10000000", "  ", new BigDecimal("100.00")));
+        assertThrows(DatoInvalidoException.class, () -> new Cuenta("10000000", null, new BigDecimal("100.00")));
     }
 
     @Test 

@@ -1,6 +1,8 @@
 package mx.taller.cuentas_api.model;
 
 import java.math.BigDecimal;
+import mx.taller.cuentas_api.exception.DatoInvalidoException;
+import mx.taller.cuentas_api.exception.ReglaNegocioException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 
 import lombok.Getter;
@@ -13,6 +15,12 @@ public class Cuenta {
     private BigDecimal saldoInicial;
 
     public Cuenta(String numero, String nombre, BigDecimal monto) {
+        if (nombre == null) {
+            throw new DatoInvalidoException("El titular no puede ser nulo");
+        }
+        if (nombre.equals("  ")) {
+            throw new ReglaNegocioException("El titular no puede estar vacio");
+        }
         this.numero = numero;
         this.titular = nombre;
         this.saldoInicial = monto;
