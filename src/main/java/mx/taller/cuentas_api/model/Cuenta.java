@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.ReglaNegocioException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
+import mx.taller.cuentas_api.exception.MontoInvalidoException;
 
 import lombok.Getter;
 
@@ -20,6 +21,9 @@ public class Cuenta {
         }
         if (nombre.equals("  ")) {
             throw new ReglaNegocioException("El titular no puede estar vacio");
+        }
+        if (monto.compareTo(BigDecimal.ZERO) < 0) {
+            throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
         }
         this.numero = numero;
         this.titular = nombre;
