@@ -50,11 +50,17 @@ public class CuentaTest {
     }
 
     @Test 
+    @DisplayName("Ciclo 4: Abonar 50 a la cuenta")
+    public void abonar() {
+        cuenta.abonar(new BigDecimal("50.00"));
+        assertEquals(0, cuenta.getSaldoInicial().compareTo(new BigDecimal("150.00")));
+    }
+
+    @Test 
     @DisplayName("Ciclo 8 R3: Saldo insuficiente")
     public void cargarMasQueElSaldoInsuficiente() {
         assertThrows(SaldoInsuficienteException.class, () -> cuenta.cargar(new BigDecimal("100.01")));
         assertEquals(0, cuenta.getSaldoInicial().compareTo(new BigDecimal("100.00")));
     }
-
 
 }
