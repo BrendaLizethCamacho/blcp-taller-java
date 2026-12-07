@@ -42,4 +42,8 @@ public class Cuenta {
         MontoUtil.validarPositivo(monto);
         saldoInicial = saldoInicial.add(monto);
     }
+
+    public void bloquear() {
+        this.estatus = EstatusCuenta.BLOQUEADA;
+    }
 }

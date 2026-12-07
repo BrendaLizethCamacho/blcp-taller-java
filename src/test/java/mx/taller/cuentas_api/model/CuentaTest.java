@@ -96,4 +96,11 @@ public class CuentaTest {
         assertSaldo(new BigDecimal("100.00"));
     }
 
+    @Test 
+    @DisplayName("Ciclo 10: bloquear() deja la cuenta BLOQUEADA")
+    public void bloquear() {
+        cuenta.bloquear();
+        assertEquals(EstatusCuenta.BLOQUEADA, cuenta.getEstatus());
+    }
+
 }
