@@ -37,7 +37,6 @@ public class CuentaTest {
             () -> assertEquals("10000000", cuenta.getNumero()),
             () -> assertEquals("Brenda Camacho", cuenta.getTitular()),
             () -> assertEquals(0, cuenta.getSaldoInicial().compareTo(new BigDecimal("100.00"))),
-            () -> assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus()),
             () -> assertNull(cuenta.getId())
         );
     }
@@ -101,6 +100,12 @@ public class CuentaTest {
     }
 
     @Test 
+    @DisplayName("Ciclo 9: Toda cuenta nueva nace ACTIVA")
+    public void cuentaNuevaActiva() {
+        assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
+    }
+
+    @Test 
     @DisplayName("Ciclo 10: bloquear() deja la cuenta BLOQUEADA")
     public void bloquear() {
         cuenta.bloquear();
@@ -120,6 +125,14 @@ public class CuentaTest {
     public void abonarCuentaBloqueada() {
         cuenta.bloquear();
         assertThrows(CuentaBloqueadaException.class, () -> cuenta.abonar(new BigDecimal("100.00")));
+        assertSaldo(new BigDecimal("100.00"));
+    }
+
+    @Test 
+    @DisplayName("Ciclo 13: Una cuenta bloqueada no acepta cargos. CuentaBloqueadaEsception, y el saldo no cambia")
+    public void cargarCuentaBloqueada() {
+        cuenta.bloquear();
+        assertThrows(CuentaBloqueadaException.class, () -> cuenta.cargar(new BigDecimal("100.00")));
         assertSaldo(new BigDecimal("100.00"));
     }
 }

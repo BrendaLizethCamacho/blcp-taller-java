@@ -32,6 +32,9 @@ public class Cuenta {
     }
 
     public void cargar(BigDecimal monto) {
+        if (estatus == EstatusCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException("No se pueden realizar cargos a una cuenta bloqueada");
+        }
         MontoUtil.validarPositivo(monto);
         if (saldoInicial.compareTo(monto) < 0) {
             throw new SaldoInsuficienteException("Saldo insuficiente");
