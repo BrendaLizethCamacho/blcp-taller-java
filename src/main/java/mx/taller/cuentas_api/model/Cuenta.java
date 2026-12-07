@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
+import mx.taller.cuentas_api.util.MontoUtil;
 
 import lombok.Getter;
 
@@ -27,9 +28,7 @@ public class Cuenta {
     }
 
     public void cargar(BigDecimal monto) {
-        if (monto.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new MontoInvalidoException("El monto a cargar debe ser mayor a cero");
-        }
+        MontoUtil.validarPositivo(monto);
         if (saldoInicial.compareTo(monto) < 0) {
             throw new SaldoInsuficienteException("Saldo insuficiente");
         }
@@ -37,9 +36,7 @@ public class Cuenta {
     }
 
     public void abonar(BigDecimal monto) {
-        if (monto.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new MontoInvalidoException("El monto a abonar debe ser mayor a cero");
-        }
+        MontoUtil.validarPositivo(monto);
         saldoInicial = saldoInicial.add(monto);
     }
 }
