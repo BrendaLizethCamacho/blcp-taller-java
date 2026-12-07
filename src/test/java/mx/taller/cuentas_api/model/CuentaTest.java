@@ -72,6 +72,13 @@ public class CuentaTest {
     }
 
     @Test 
+    @DisplayName("Ciclo 6: Cargar (30.00) deja el saldo en 70.00")
+    public void cargar() {
+        cuenta.cargar(new BigDecimal("30.00"));
+        assertSaldo(new BigDecimal("70.00"));
+    }
+
+    @Test 
     @DisplayName("Ciclo 8 R3: Saldo insuficiente")
     public void cargarMasQueElSaldoInsuficiente() {
         assertThrows(SaldoInsuficienteException.class, () -> cuenta.cargar(new BigDecimal("100.01")));
