@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import mx.taller.cuentas_api.enums.EstatusCuenta;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
@@ -29,12 +30,13 @@ public class CuentaTest {
     }
 
     @Test 
-    @DisplayName("Ciclo 1: Una cuenta nueva guarda número, titular y saldo inicial y su id es null (usa assertAll)")
+    @DisplayName("Ciclo 1: Una cuenta nueva nace activa y guarda número, titular y saldo inicial")
     public void crearCuenta() {
         assertAll(
             () -> assertEquals("10000000", cuenta.getNumero()),
             () -> assertEquals("Brenda Camacho", cuenta.getTitular()),
             () -> assertEquals(0, cuenta.getSaldoInicial().compareTo(new BigDecimal("100.00"))),
+            () -> assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus()),
             () -> assertNull(cuenta.getId())
         );
     }
