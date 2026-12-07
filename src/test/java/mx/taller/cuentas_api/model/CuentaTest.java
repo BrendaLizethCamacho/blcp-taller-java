@@ -12,6 +12,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import mx.taller.cuentas_api.enums.EstatusCuenta;
+import mx.taller.cuentas_api.exception.CuentaBloqueadaException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
@@ -59,6 +60,9 @@ public class CuentaTest {
     @Test 
     @DisplayName("Ciclo 4: Abonar 50 a la cuenta")
     public void abonar() {
+        if (cuenta.getEstatus() == EstatusCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException("No se pueden realizar abonos a una cuenta bloqueada");
+        }
         cuenta.abonar(new BigDecimal("50.00"));
         assertSaldo(new BigDecimal("150.00"));
     }
@@ -111,4 +115,11 @@ public class CuentaTest {
         assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
     }
 
+    @Test 
+    @DisplayName("Ciclo 12: Una cuenta bloqueada no acepta abonos. CuentaBloqueadaException, y el saldo no cambia")
+    public void abonarCuentaBloqueada() {
+        cuenta.bloquear();
+        assertThrows(CuentaBloqueadaException.class, () -> cuenta.abonar(new BigDecimal("100.00")));
+        assertSaldo(new BigDecimal("100.00"));
+    }
 }
