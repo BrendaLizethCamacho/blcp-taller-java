@@ -123,4 +123,20 @@ class CuentaServiceImplTest {
             () -> cuentaService.actualizarTitular(99L, "Andrés Barajas"));
         verify(cuentaRepository, never()).save(any(Cuenta.class));
     }
+
+    @Test
+    @DisplayName("P6: actualizarTitular cambia el titular de la cuenta y la guarda")
+    void actualizarTitularCuentaExistenteTest() {
+        //Arrange
+        Cuenta cuenta = cuentaGuardada(1L, "100.00");
+        when(cuentaRepository.findById(1L)).thenReturn(java.util.Optional.of(cuenta));
+        when(cuentaRepository.save(cuenta)).thenReturn(cuenta);
+
+        //Act
+        Cuenta resultado = cuentaService.actualizarTitular(1L, "Andrés Barajas");
+
+        //Assert
+        assertEquals("Andrés Barajas", resultado.getTitular());
+        verify(cuentaRepository).save(cuenta);
+    }
 }
