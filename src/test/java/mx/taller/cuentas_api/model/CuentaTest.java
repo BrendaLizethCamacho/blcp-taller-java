@@ -141,4 +141,15 @@ public class CuentaTest {
         assertEquals("Andrés Barajas", cuenta.getTitular());
     }
 
+    @Test
+    @DisplayName("Ciclo 15 (R1): actualizarTitular con titular vacío o nulo")
+    void actualizarTitularInvalido() {
+        String titularOriginal = cuenta.getTitular();
+        assertAll(
+            () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular("  ")),
+            () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular(null))
+        );
+        assertEquals(titularOriginal, cuenta.getTitular());
+    }
+
 }
