@@ -1,6 +1,7 @@
 package mx.taller.cuentas_api.service.impl;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -138,5 +139,16 @@ class CuentaServiceImplTest {
         //Assert
         assertEquals("Andrés Barajas", resultado.getTitular());
         verify(cuentaRepository).save(cuenta);
+    }
+
+    @Test
+    @DisplayName("P7 (R5): cerrar una cuenta inexistente lanza CuentaNoEncontradaException y no borra nada")
+    void cerrarCuentaInexistenteTest() {
+        //Arrange
+        when(cuentaRepository.findById(99L)).thenReturn(java.util.Optional.empty());
+
+        //Act & Assert
+        assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.cerrar(99L));
+        verify(cuentaRepository, never()).deleteById(anyLong());
     }
 }
