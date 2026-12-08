@@ -6,6 +6,7 @@ import java.util.List;
 import mx.taller.cuentas_api.service.NumeroCuentaService;
 import org.springframework.stereotype.Service;
 
+import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.service.CuentaService;
 import mx.taller.cuentas_api.repository.CuentaRepository;
@@ -36,7 +37,7 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public Cuenta consultar(Long id) {
-        throw new UnsupportedOperationException("Pendiente: consultar");
+        return cuentaRepository.findById(id).orElseThrow(() -> new CuentaNoEncontradaException(id));
     }
 
     @Override

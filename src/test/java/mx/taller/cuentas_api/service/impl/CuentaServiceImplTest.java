@@ -13,6 +13,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -66,5 +68,19 @@ class CuentaServiceImplTest {
 
         verify(numeroCuentaService, times(1)).siguiente();
         verify(cuentaRepository).save(any(Cuenta.class));
+    }
+
+    @Test
+    @DisplayName("P2: consultar (1L) devuelve la cuenta que da findById (thenReturn(Optional.of(cuenta)); assertSame)")
+    void consultarCuentaTest() {
+        //Arrange
+        Cuenta cuenta = cuentaGuardada(1L, "100.00");
+        when(cuentaRepository.findById(1L)).thenReturn(java.util.Optional.of(cuenta));
+
+        //Act
+        Cuenta resultado = cuentaService.consultar(1L);
+
+        //Assert
+        assertSame(cuenta, resultado);
     }
 }
