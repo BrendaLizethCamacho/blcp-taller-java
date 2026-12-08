@@ -42,7 +42,7 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public List<Cuenta> listar() {
-        throw new UnsupportedOperationException("Pendiente: listar");
+        return cuentaRepository.findAll();
     }
 
     @Override

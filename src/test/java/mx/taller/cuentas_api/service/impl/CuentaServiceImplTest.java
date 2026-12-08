@@ -6,12 +6,12 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -87,12 +87,27 @@ class CuentaServiceImplTest {
     }
 
     @Test
-    @DisplayName("P3 (R5): Consultar(99L) con findById vacío (Optional.empty()) lanza CuentaNoEncontradaException")
+    @DisplayName("P3 (R5): Consultar una cuenta inexistente lanza CuentaNoEncontradaException")
     void consultarCuentaNoEncontradaTest() {
         //Arrange
         when(cuentaRepository.findById(99L)).thenReturn(java.util.Optional.empty());
 
         //Act & Assert
         assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.consultar(99L));
+    }
+
+    @Test
+    @DisplayName("P4: Listar devuelve todas las cuentas del repositorio")
+    void listarCuentasTest() {
+        //Arrange
+        Cuenta cuenta1 = cuentaGuardada(1L, "100.00");
+        Cuenta cuenta2 = cuentaGuardada(2L, "0.00");
+        when(cuentaRepository.findAll()).thenReturn(List.of(cuenta1, cuenta2));
+
+        //Act
+        List<Cuenta> resultado = cuentaService.listar();
+
+        //Assert
+        assertEquals(2, resultado.size());
     }
 }
