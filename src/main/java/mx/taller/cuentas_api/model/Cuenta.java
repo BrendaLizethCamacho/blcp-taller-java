@@ -18,35 +18,34 @@ public class Cuenta {
     private BigDecimal saldoInicial;
     private EstatusCuenta estatus;
 
-    public Cuenta(String numero, String nombre, BigDecimal monto) {
-        if (nombre == null || nombre.equals("  ")) {
-            throw new DatoInvalidoException("El titular es obligatorio");
-        }
-        if (monto.compareTo(BigDecimal.ZERO) < 0) {
+    public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
+       validarTitular(titular);
+        if (saldoInicial == null || saldoInicial.compareTo(BigDecimal.ZERO) < 0) {
             throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
         }
         this.numero = numero;
-        this.titular = nombre;
-        this.saldoInicial = monto;
+        this.titular = titular;
+        this.saldoInicial = saldoInicial;
         this.estatus = EstatusCuenta.ACTIVA;
     }
 
+    /** Lo asigna la capa de persistencia al guardar (el repositorio, desde el módulo 6); vale null hasta entonces. */
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public void cargar(BigDecimal monto) {
-        if (estatus == EstatusCuenta.BLOQUEADA) {
-            throw new CuentaBloqueadaException("No se pueden realizar cargos a una cuenta bloqueada");
-        }
         MontoUtil.validarPositivo(monto);
+        validarActiva();
         if (saldoInicial.compareTo(monto) < 0) {
-            throw new SaldoInsuficienteException("Saldo insuficiente");
+            throw new SaldoInsuficienteException("Saldo insuficiente para cargar " + monto);
         }
         saldoInicial = saldoInicial.subtract(monto);
     }
 
     public void abonar(BigDecimal monto) {
-        if (estatus == EstatusCuenta.BLOQUEADA) {
-            throw new CuentaBloqueadaException("No se pueden realizar abonos a una cuenta bloqueada");
-        }
         MontoUtil.validarPositivo(monto);
+        validarActiva();
         saldoInicial = saldoInicial.add(monto);
     }
 
@@ -56,5 +55,17 @@ public class Cuenta {
 
     public void desbloquear() {
         this.estatus = EstatusCuenta.ACTIVA;
+    }
+
+    private void validarActiva() {
+        if (estatus == EstatusCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException("La cuenta " + numero + " está bloqueada");
+        }
+    }
+
+    private static  void validarTitular(String titular) {
+        if (titular == null || titular.isBlank()) {
+            throw new DatoInvalidoException("El titular es obligatorio");
+        }
     }
 }

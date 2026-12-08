@@ -1,9 +1,9 @@
-package mx.taller.cuentas.repository;
+package mx.taller.cuentas_api.repository;
 
 import java.util.List;
 import java.util.Optional;
 
-import mx.taller.cuentas.model.Cuenta;
+import mx.taller.cuentas_api.model.Cuenta;
 
 /**
  * Material base del módulo 6. Las cuatro firmas son las mismas que tendrá

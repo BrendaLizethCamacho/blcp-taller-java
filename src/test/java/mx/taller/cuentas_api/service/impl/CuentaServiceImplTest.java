@@ -1,9 +1,70 @@
-package mx.taller.cuentas.service.impl;
+package mx.taller.cuentas_api.service.impl;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.math.BigDecimal;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import mx.taller.cuentas_api.model.Cuenta;
+import mx.taller.cuentas_api.repository.CuentaRepository;
+import mx.taller.cuentas_api.service.NumeroCuentaService;
 
 /**
  * Material base del módulo 6: esqueleto vacío. Aquí van las anotaciones de
  * Mockito, los dobles de prueba y cada prueba, una a la vez y antes de su código.
  */
+@ExtendWith(MockitoExtension.class)
 class CuentaServiceImplTest {
+    @Mock 
+    private CuentaRepository cuentaRepository;
 
+    @Mock 
+    private NumeroCuentaService numeroCuentaService;
+
+    @InjectMocks 
+    private CuentaServiceImpl cuentaService;
+
+    private static Cuenta cuentaGuardada(Long id, String saldo){
+        Cuenta cuenta = new Cuenta("10000000", "Brenda Camacho", new BigDecimal(saldo));
+        cuenta.setId(id);
+        return cuenta;
+    }
+
+    @Test 
+    @DisplayName ("P1: abrir pide el número, crea la cuenta y la guarda")
+    void abrirYGuardarCuentaTest() {
+        //Arrange
+        when(numeroCuentaService.siguiente()).thenReturn("10000000");
+        when(cuentaRepository.save(any(Cuenta.class)))
+        .thenAnswer((invocation) -> {
+            Cuenta c = invocation.getArgument(0);
+            c.setId(1L);
+            return c;
+        });
+
+        //Act
+        Cuenta cuenta = cuentaService.abrir("Brenda Camacho", new BigDecimal("100.00"));
+
+        //Assert
+        assertAll(
+            () -> assertEquals(1L, cuenta.getId()),
+            () -> assertEquals("10000000", cuenta.getNumero()),
+            () -> assertEquals("Brenda Camacho", cuenta.getTitular())
+        );
+
+        verify(numeroCuentaService, times(1)).siguiente();
+        verify(cuentaRepository).save(any(Cuenta.class));
+    }
 }
