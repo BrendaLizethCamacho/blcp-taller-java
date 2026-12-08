@@ -68,4 +68,9 @@ public class Cuenta {
             throw new DatoInvalidoException("El titular es obligatorio");
         }
     }
+
+    public void actualizarTitular(String titular) {
+        validarTitular(titular);
+        this.titular = titular;
+    }
 }
