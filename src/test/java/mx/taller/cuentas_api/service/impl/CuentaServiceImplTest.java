@@ -151,4 +151,18 @@ class CuentaServiceImplTest {
         assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.cerrar(99L));
         verify(cuentaRepository, never()).deleteById(anyLong());
     }
+
+    @Test
+    @DisplayName("P8: cerrar una cuenta con saldo 0.00 la borra")
+    void cerrarCuentaConSaldoCeroTest() {
+        //Arrange
+        Cuenta cuenta = cuentaGuardada(1L, "0.00");
+        when(cuentaRepository.findById(1L)).thenReturn(java.util.Optional.of(cuenta));
+
+        //Act
+        cuentaService.cerrar(1L);
+
+        //Assert
+        verify(cuentaRepository).deleteById(1L);
+    }
 }
