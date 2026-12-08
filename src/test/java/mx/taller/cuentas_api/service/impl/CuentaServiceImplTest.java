@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -19,6 +20,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
 import mx.taller.cuentas_api.service.NumeroCuentaService;
@@ -71,7 +73,7 @@ class CuentaServiceImplTest {
     }
 
     @Test
-    @DisplayName("P2: consultar (1L) devuelve la cuenta que da findById (thenReturn(Optional.of(cuenta)); assertSame)")
+    @DisplayName("P2: consultar devuelve la cuenta que encuentra el repositorio")
     void consultarCuentaTest() {
         //Arrange
         Cuenta cuenta = cuentaGuardada(1L, "100.00");
@@ -82,5 +84,15 @@ class CuentaServiceImplTest {
 
         //Assert
         assertSame(cuenta, resultado);
+    }
+
+    @Test
+    @DisplayName("P3 (R5): Consultar(99L) con findById vacío (Optional.empty()) lanza CuentaNoEncontradaException")
+    void consultarCuentaNoEncontradaTest() {
+        //Arrange
+        when(cuentaRepository.findById(99L)).thenReturn(java.util.Optional.empty());
+
+        //Act & Assert
+        assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.consultar(99L));
     }
 }
