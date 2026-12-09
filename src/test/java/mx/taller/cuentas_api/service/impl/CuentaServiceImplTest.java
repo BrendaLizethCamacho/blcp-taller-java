@@ -2,6 +2,7 @@ package mx.taller.cuentas_api.service.impl;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -177,5 +178,17 @@ class CuentaServiceImplTest {
         //Act & Assert
         assertThrows(CuentaConSaldoException.class, () -> cuentaService.cerrar(1L));
         verify(cuentaRepository, never()).deleteById(anyLong());
+    }
+
+    @Test
+    @DisplayName("P10: Si el repositorio falla al borrar, la excepción llega a quien llamó")
+    void cerrarCuentaRepositorioFallaTest() {
+        //Arrange
+        Cuenta cuenta = cuentaGuardada(1L, "0.00");
+        when(cuentaRepository.findById(1L)).thenReturn(java.util.Optional.of(cuenta));
+        doThrow(new IllegalStateException("Falla al borrar")).when(cuentaRepository).deleteById(1L);
+
+        //Act & Assert
+        assertThrows(IllegalStateException.class, () -> cuentaService.cerrar(1L));
     }
 }
