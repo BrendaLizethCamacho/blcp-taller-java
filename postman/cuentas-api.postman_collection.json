@@ -290,6 +290,71 @@
           "variable": []
         }
       }
+    },
+    {
+      "name": "13 Listar sin credenciales",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "",
+        "url": {
+          "raw": "http://localhost:8081/cuentas/99",
+          "protocol": "http",
+          "host": [
+            "localhost:8081"
+          ],
+          "path": [
+            "cuentas",
+            "99"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "14 Abrir con contraseña incorrecta",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "taller123",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "taller",
+              "type": "string"
+            }
+          ]
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:8081/cuentas",
+          "protocol": "http",
+          "host": [
+            "localhost:8081"
+          ],
+          "path": [
+            "cuentas"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Brenda\",\n  \"saldoInicial\": 100.00\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
     }
   ],
   "variable": [
@@ -298,5 +363,20 @@
       "value": "http://localhost:8081",
       "type": "default"
     }
-  ]
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "taller123",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "taller",
+        "type": "string"
+      }
+    ]
+  }
 }
