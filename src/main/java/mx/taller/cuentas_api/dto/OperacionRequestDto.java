@@ -1,4 +1,4 @@
-package mx.taller.cuentas.dto;
+package mx.taller.cuentas_api.dto;
 
 import java.math.BigDecimal;
 
