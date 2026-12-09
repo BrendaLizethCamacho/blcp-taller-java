@@ -9,6 +9,7 @@ import java.util.List;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -48,5 +49,12 @@ public class CuentaResource {
         // La cuenta va como entity
         URI uri = URI.create("/cuentas/" + cuenta.getId());
         return Response.created(uri).entity(cuenta).build();
+    }
+
+    @PUT
+    @Path("/{id}")
+    public Response actualizarTitular(@PathParam("id") Long id, CuentaRequestDto cuentaRequestDto) {
+        Cuenta cuenta = cuentaService.actualizarTitular(id, cuentaRequestDto.getTitular());
+        return Response.ok(cuenta).build();
     }
 }
