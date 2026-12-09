@@ -17,6 +17,9 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+//Función: Responde a lo que pide el usuario mediante endpoints REST para la gestión de cuentas
+//Front-end
+
 @Component
 @Path("/cuentas")
 @Produces(MediaType.APPLICATION_JSON)
@@ -25,6 +28,7 @@ public class CuentaResource {
     //Recibe la interfaz CuentaService por constructor
     private final CuentaService cuentaService;
 
+    //Inyección de la interfaz CuentaService por el constructor
     public CuentaResource(CuentaService cuentaService) {
         this.cuentaService = cuentaService;
     }

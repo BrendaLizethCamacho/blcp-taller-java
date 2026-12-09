@@ -12,6 +12,9 @@ import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.service.CuentaService;
 import mx.taller.cuentas_api.repository.CuentaRepository;
 
+// Función: Implementa la lógica de negocio para la gestión de cuentas, incluyendo apertura, consulta, actualización y cierre de cuentas.
+// ASO/APX Backend
+
 /**
  * Material base del módulo 6: esqueleto. Cada método se construye con una
  * prueba primero; las dependencias y el constructor llegan con la primera.
@@ -22,6 +25,7 @@ public class CuentaServiceImpl implements CuentaService {
     public final NumeroCuentaService numeroCuentaService;
     public final CuentaRepository cuentaRepository;
 
+    //Inyección de las dependencias NumeroCuentaService y CuentaRepository por el constructor
     public CuentaServiceImpl(NumeroCuentaService numeroCuentaService, 
         CuentaRepository cuentaRepository) {
             this.numeroCuentaService = numeroCuentaService;

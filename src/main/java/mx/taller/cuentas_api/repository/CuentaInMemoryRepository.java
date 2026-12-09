@@ -11,6 +11,9 @@ import org.springframework.stereotype.Repository;
 
 import mx.taller.cuentas_api.model.Cuenta;
 
+// Función: Implementa un repositorio en memoria para la gestión de cuentas mientras no hay base de datos.
+// BDD - Base de datos
+
 /**
  * Material base del módulo 6: guarda las cuentas en memoria mientras no hay
  * base de datos. No se escribe en clase y se elimina en el módulo 9.
