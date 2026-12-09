@@ -22,6 +22,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import mx.taller.cuentas_api.exception.CuentaConSaldoException;
 import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
@@ -164,5 +165,17 @@ class CuentaServiceImplTest {
 
         //Assert
         verify(cuentaRepository).deleteById(1L);
+    }
+
+    @Test
+    @DisplayName("P9 (R6): cerrar una cuenta con saldo positivo lanza CuentaConSaldoException y deleteById nunca se invoca")
+    void cerrarCuentaConSaldoPositivoTest() {
+        //Arrange
+        Cuenta cuenta = cuentaGuardada(1L, "100.00");
+        when(cuentaRepository.findById(1L)).thenReturn(java.util.Optional.of(cuenta));
+
+        //Act & Assert
+        assertThrows(CuentaConSaldoException.class, () -> cuentaService.cerrar(1L));
+        verify(cuentaRepository, never()).deleteById(anyLong());
     }
 }
