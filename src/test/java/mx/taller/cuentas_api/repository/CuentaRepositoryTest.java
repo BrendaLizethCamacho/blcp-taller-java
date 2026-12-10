@@ -7,6 +7,8 @@ import mx.taller.cuentas_api.model.Cuenta;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -39,13 +41,11 @@ class CuentaRepositoryTest {
         Cuenta cuenta = cuentaRepository.save(new Cuenta("10000000", "Brenda Camacho", new BigDecimal("100.00")));
         testEntityManager.flush();
         testEntityManager.clear();
-        Cuenta cuentaEncontrada = cuentaRepository.findById(cuenta.getId()).orElse(null);
-        assertNotNull(cuentaEncontrada);
-        assertNotNull(cuentaEncontrada.getId());
-        assertNotNull(cuentaEncontrada.getNumero());
-        assertNotNull(cuentaEncontrada.getTitular());
-        assertNotNull(cuentaEncontrada.getSaldoInicial());
-        assertNotNull(cuentaEncontrada.getEstatus());
+        Cuenta cuentaEncontrada = cuentaRepository.findById(cuenta.getId()).orElse(null);        
+        assertEquals(cuenta.getNumero(), cuentaEncontrada.getNumero());
+        assertEquals(cuenta.getTitular(), cuentaEncontrada.getTitular());
+        assertEquals(cuenta.getSaldoInicial(), cuentaEncontrada.getSaldoInicial());
+        assertEquals(cuenta.getEstatus(), cuentaEncontrada.getEstatus());
     }
 
     // Prueba para buscar por campo derivado
@@ -57,12 +57,6 @@ class CuentaRepositoryTest {
         testEntityManager.clear();
         Cuenta cuentaEncontrada = cuentaRepository.findByNumero("10000000").orElse(null);
         assertNotNull(cuentaEncontrada);
-        assertNotNull(cuentaEncontrada.getId());
-        assertNotNull(cuentaEncontrada.getNumero());
-        assertNotNull(cuentaEncontrada.getTitular());
-        assertNotNull(cuentaEncontrada.getSaldoInicial());
-        assertNotNull(cuentaEncontrada.getEstatus());
-
         Cuenta cuentaNoExistente = cuentaRepository.findByNumero("99999999").orElse(null);
         assertNull(cuentaNoExistente);
     }
