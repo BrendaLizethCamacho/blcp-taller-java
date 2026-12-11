@@ -31,7 +31,7 @@ public class Tarjeta {
     @Column(name = "limite", scale = 2, precision = 10)
     private BigDecimal limite;
 
-    public Tarjeta(Long id, String numero, String tipo, BigDecimal limite) {
+    public Tarjeta(String numero, String tipo, BigDecimal limite) {
         this.numero = numero;
         this.tipo = tipo;
         this.limite = limite;
