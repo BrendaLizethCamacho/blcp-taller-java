@@ -3,7 +3,7 @@ package mx.taller.cuentas_api.service.impl;
 import java.math.BigDecimal;
 import java.util.List;
 
-import org.jvnet.hk2.annotations.Service;
+import org.springframework.stereotype.Service;
 
 import mx.taller.cuentas_api.exception.TarjetaNoEncontradaException;
 import mx.taller.cuentas_api.model.Tarjeta;
@@ -12,10 +12,9 @@ import mx.taller.cuentas_api.service.TarjetaService;
 import mx.taller.cuentas_api.util.MontoUtil;
 
 @Service
-public class TarjetaServiceImpl implements TarjetaService{
+public class TarjetaServiceImpl implements TarjetaService {
 
     public final TarjetaRepository tarjetaRepository;
-
 
     public TarjetaServiceImpl(TarjetaRepository tarjetaRepository) {
         this.tarjetaRepository = tarjetaRepository;
@@ -29,7 +28,7 @@ public class TarjetaServiceImpl implements TarjetaService{
     @Override
     public Tarjeta buscarPorId(Long id) {
         return tarjetaRepository.findById(id).orElseThrow(
-            () -> new TarjetaNoEncontradaException(id));
+                () -> new TarjetaNoEncontradaException(id));
     }
 
     @Override
