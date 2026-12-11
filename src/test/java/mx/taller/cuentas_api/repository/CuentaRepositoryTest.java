@@ -3,16 +3,22 @@ package mx.taller.cuentas_api.repository;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 
+import mx.taller.cuentas_api.dto.CuentaRequestDto;
 import mx.taller.cuentas_api.model.Cuenta;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyString;
 
 import java.math.BigDecimal;
+import java.util.Optional;
 
 //Carga solo la persistencia, con su propia
 @DataJpaTest 
@@ -27,10 +33,20 @@ class CuentaRepositoryTest {
         this.testEntityManager = testEntityManager;
     }
 
+    private Cuenta crearCuenta(String numero, String titular, BigDecimal saldoInicial) {
+        return new Cuenta(numero, titular, saldoInicial);
+    }
+
+    // Fuerza el SQL y vacía la memoria de JPA
+    private void flushAndClear() {
+        testEntityManager.flush();
+        testEntityManager.clear();
+    }
+
     // Prueba que comprueba que al guardar una cuenta, su id ya no es null
     @Test
     void testGuardarCuenta() {
-        Cuenta cuenta = cuentaRepository.save(new Cuenta("10000000", "Brenda Camacho", new BigDecimal("100.00")));
+        Cuenta cuenta = cuentaRepository.save(crearCuenta("10000000", "Brenda Camacho", new BigDecimal("100.00")));
         assertNotNull(cuenta.getId());
     }
 
@@ -38,39 +54,43 @@ class CuentaRepositoryTest {
     // Comprueba que después de flush() y clear(), findById() devuelve la cuenta con su número, titular, saldo y estatus
     @Test
     void testBuscarPorId() {
-        Cuenta cuenta = cuentaRepository.save(new Cuenta("10000000", "Brenda Camacho", new BigDecimal("100.00")));
-        testEntityManager.flush();
-        testEntityManager.clear();
-        Cuenta cuentaEncontrada = cuentaRepository.findById(cuenta.getId()).orElse(null);        
-        assertEquals(cuenta.getNumero(), cuentaEncontrada.getNumero());
-        assertEquals(cuenta.getTitular(), cuentaEncontrada.getTitular());
-        assertEquals(cuenta.getSaldoInicial(), cuentaEncontrada.getSaldoInicial());
-        assertEquals(cuenta.getEstatus(), cuentaEncontrada.getEstatus());
+        Cuenta cuenta = cuentaRepository.save(crearCuenta("10000000", "Brenda Camacho", new BigDecimal("100.00")));
+        flushAndClear();
+        
+        Optional<Cuenta> cuentaEncontrada = cuentaRepository.findById(cuenta.getId());        
+        
+        assertTrue(cuentaEncontrada.isPresent());
+
+        Cuenta encontrada = cuentaEncontrada.get();
+        assertAll(
+            () -> assertEquals(cuenta.getNumero(), encontrada.getNumero()),
+            () -> assertEquals(cuenta.getTitular(), encontrada.getTitular()),
+            () -> assertEquals(cuenta.getSaldoInicial(), encontrada.getSaldoInicial()),
+            () -> assertEquals(cuenta.getEstatus(), encontrada.getEstatus())
+        );
     }
 
     // Prueba para buscar por campo derivado
     // Comprueba que después de flush() y clear(), findByNumero() encuentra una cuenta existente y devuelve vacío con un número que no existe
     @Test
     void testBuscarPorNumero() {
-        cuentaRepository.save(new Cuenta("10000000", "Brenda Camacho", new BigDecimal("100.00")));
-        testEntityManager.flush();
-        testEntityManager.clear();
-        Cuenta cuentaEncontrada = cuentaRepository.findByNumero("10000000").orElse(null);
-        assertNotNull(cuentaEncontrada);
-        Cuenta cuentaNoExistente = cuentaRepository.findByNumero("99999999").orElse(null);
-        assertNull(cuentaNoExistente);
+        cuentaRepository.save(crearCuenta("10000000", "Brenda Camacho", new BigDecimal("100.00")));
+        flushAndClear();
+        boolean cuentaEncontrada = cuentaRepository.findByNumero("10000000").isPresent();
+        assertTrue(cuentaEncontrada);
+        boolean cuentaNoExistente = cuentaRepository.findByNumero("99999999").isEmpty();
+        assertTrue(cuentaNoExistente);
     }
 
     // Prueba para eliminar
     // Comprueba que después de deleteById (y de flush() y clear()), findById() devuelve vacío
     @Test
     void testEliminarCuenta() {
-        Cuenta cuenta = cuentaRepository.save(new Cuenta("10000000", "Brenda Camacho", new BigDecimal("100.00")));
-        testEntityManager.flush();
-        testEntityManager.clear();
+        Cuenta cuenta = cuentaRepository.save(crearCuenta("10000000", "Brenda Camacho", new BigDecimal("100.00")));
+        flushAndClear();
         cuentaRepository.deleteById(cuenta.getId());
-        Cuenta cuentaEliminada = cuentaRepository.findById(cuenta.getId()).orElse(null);
-        assertNull(cuentaEliminada);
+        flushAndClear();
+        boolean cuentaEliminada = cuentaRepository.findById(cuenta.getId()).isEmpty();
+        assertTrue(cuentaEliminada);
     }
-
 }
